@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #ffc0cb;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      padding: 50px 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 1.1rem;
+      padding: 12px 32px;
+      margin: 10px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .yes { background: #28a745; }
+    .no  { background: #dc3545; }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .confetti {
+      position: fixed;
+      top: -40px;
+      font-size: 32px;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(540deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card"></div>
+
+  <script>
+    const card = document.getElementById("card");
+
+    function showQuestion() {
+      card.innerHTML = `
+        <h1>Will you be my Valentine? ❤️</h1>
+        <button class="yes" onclick="yes()">Yes</button>
+        <button class="no" onclick="no()">No</button>
+      `;
+    }
+
+    function yes() {
+      card.innerHTML = "<h1>Kitty is bujji’s valentine 🤭</h1>";
+      startConfetti();
+    }
+
+    function no() {
+      card.innerHTML = `
+        <h1>booo wrong answer 👎</h1>
+        <button class="yes" onclick="showQuestion()">Try Again</button>
+      `;
+    }
+
+    function startConfetti() {
+      for (let i = 0; i < 120; i++) {
+        const ribbon = document.createElement("span");
+        ribbon.className = "confetti";
+        ribbon.innerText = "🎀";
+
+        ribbon.style.left = Math.random() * 100 + "vw";
+        ribbon.style.animationDuration = (2 + Math.random() * 3) + "s";
+        ribbon.style.fontSize = (24 + Math.random() * 20) + "px";
+
+        document.body.appendChild(ribbon);
+
+        setTimeout(() => ribbon.remove(), 5000);
+      }
+    }
+
+    showQuestion();
+  </script>
+
+</body>
+</html>
